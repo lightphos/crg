@@ -17,11 +17,6 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: env.VITE_API_BASE || 'http://localhost:3001',
           changeOrigin: true,
-          // If VITE_API_BASE is empty, fall back to localhost:3001 explicitly.
-          target: (() => {
-            const base = env.VITE_API_BASE || 'http://localhost:3001';
-            return base;
-          })(),
         },
       },
     },

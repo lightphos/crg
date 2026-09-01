@@ -35,7 +35,7 @@ async function fetchChangeIdsPage(
     page: String(page),
     perPage: String(pageSize),
   });
-  const url = `${PROXY_BASE}/changes-within-timeframe?${params.toString()}&organisationType=location`;
+  const url = `${PROXY_BASE}/api/changes-within-timeframe?${params.toString()}&organisationType=location`;
 
   const res = await fetch(withKey(url, primaryKey), { signal });
   if (!res.ok) {
@@ -61,7 +61,7 @@ async function fetchLocationDetailsBatch(
 ): Promise<EnrichedChange[]> {
   const results = await Promise.allSettled(
     ids.map(async (locationId): Promise<EnrichedChange> => {
-      const url = `${PROXY_BASE}/location/${encodeURIComponent(locationId)}`;
+      const url = `${PROXY_BASE}/api/location/${encodeURIComponent(locationId)}`;
       const res = await fetch(withKey(url, primaryKey), { signal: options?.signal });
       if (res.status === 404) {
         return { locationId, details: null, changeType: 'deleted' };
@@ -209,7 +209,7 @@ export async function fetchAllChanges(
 /** Health-check the proxy server. */
 export async function checkProxyHealth(): Promise<boolean> {
   try {
-    const res = await fetch(`${PROXY_BASE}/health`);
+    const res = await fetch(`${PROXY_BASE}/api/health`);
     return res.ok;
   } catch {
     return false;

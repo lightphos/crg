@@ -7,7 +7,7 @@
     "server": "node server.js",
     "build": "tsc && vite build",
     "preview": "concurrently \"npm run server\" \"vite preview\"",
-    "start": "node server.js"
+    "start": "npm run build && node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -19,15 +19,32 @@ npm run dev      # starts both Vite (5173) AND the proxy (3001)
 
 Then open **http://localhost:5173**.
 
-## Scripts
+## Production / Hosting
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts proxy + Vite dev server together |
-| `npm run server` | Starts the proxy server only |
-| `npm run build` | TypeScript compile + Vite production build |
-| `npm run preview` | Preview the production build |
-| `npm start` | Starts the proxy server only |
+### Local production
+
+```bash
+npm run build && npm start   # builds, then runs the Express server
+```
+
+Then open **http://localhost:3001**.
+
+### Render.com (recommended — free tier)
+
+1. Push the repo to GitHub.
+2. Go to [render.com](https://render.com) → **New → Web Service**.
+3. Connect your GitHub repo — Render auto-detects Node.js from `package.json`.
+4. Set:
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `node server.js`
+   - **Plan:** Free
+5. Click **Create Web Service**.
+
+Render will build the React app and serve both the UI and the API proxy from a single Node.js process. The app is live at `https://your-service.onrender.com`.
+
+### Railway / Fly.io
+
+Works the same way — push to GitHub and connect. Use `npm run build && node server.js` as the start command.
 
 ## How It Works
 
