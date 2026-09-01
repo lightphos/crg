@@ -124,15 +124,15 @@ export async function fetchAllChanges(
   },
 ): Promise<EnrichedChange[]> {
   const pageSize = options?.pageSize ?? 100;
-  const maxPages = options?.maxPages ?? 1000;
-  const maxDetailIds = options?.maxDetailIds ?? 100; // cap detail fetches to avoid 1000s of calls
+  const maxPages = options?.maxPages ?? 1000; // -1 = unlimited pages
+  const maxDetailIds = options?.maxDetailIds ?? 100; // -1 = fetch details for every ID
   const signal = options?.signal;
 
   // ─── Phase 1: Collect all location IDs ─────────────────────────────────────
   const allIds: string[] = [];
   let page = 0;
 
-  while (page < maxPages) {
+  while (maxPages === -1 || page < maxPages) {
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
 
     page++;
@@ -165,7 +165,9 @@ export async function fetchAllChanges(
   if (allIds.length === 0) return [];
 
   // ─── Phase 2: Fetch details for the first N IDs ────────────────────────────
-  const idsToDetail = allIds.slice(0, Math.min(maxDetailIds, allIds.length));
+  const idsToDetail = maxDetailIds === -1
+    ? allIds
+    : allIds.slice(0, Math.min(maxDetailIds, allIds.length));
 
   onProgress?.({
     phase: 'details',

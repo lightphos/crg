@@ -8,7 +8,7 @@ function App() {
   const [fromDate, setFromDate] = useState(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
   const [toDate, setToDate] = useState(new Date());
   const [pageSize, setPageSize] = useState(100);
-  const [maxDetailIds, setMaxDetailIds] = useState(50);
+  const [maxDetailIds, setMaxDetailIds] = useState(-1);
 
   const [state, setState] = useState<'idle' | 'loading' | 'error' | 'done'>('idle');
   const [changes, setChanges] = useState<EnrichedChange[]>([]);
@@ -247,15 +247,22 @@ function App() {
               id="max-details"
               type="number"
               value={maxDetailIds}
-              onChange={(e) =>
-                setMaxDetailIds(Math.min(Math.max(parseInt(e.target.value) || 10, 1), 1000))
-              }
-              min="1"
-              max="1000"
+              onChange={(e) => {
+                const raw = e.target.value;
+                if (raw === '' || raw === '-') {
+                  setMaxDetailIds(-1);
+                  return;
+                }
+                const parsed = parseInt(raw, 10);
+                if (isNaN(parsed)) return;
+                if (parsed < -1) return;
+                setMaxDetailIds(parsed);
+              }}
+              min="-1"
               disabled={state === 'loading'}
             />
             <p style={{ fontSize: '0.75rem', color: '#5c6b7a', marginTop: '0.25rem' }}>
-              Cap on individual location lookups (each is a separate API call).
+              Cap on individual location lookups (each is a separate API call). Use <code>-1</code> to fetch all IDs.
             </p>
           </div>
         </div>
